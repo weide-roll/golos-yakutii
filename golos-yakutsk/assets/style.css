@@ -52,3 +52,33 @@ body > * {
     animation: none;
   }
 }
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: #f7f9f7;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("images/yakut-pattern.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 450px auto;
+
+    animation: rotate-pattern 180s linear infinite;
+}
+
+@keyframes rotate-pattern {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
