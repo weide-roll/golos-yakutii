@@ -4,81 +4,52 @@
 @media(max-width:700px){.topbar{align-items:flex-start;flex-direction:column}.topbar nav{gap:14px}.hero{padding:38px 25px;flex-direction:column;align-items:flex-start}.hero-stat{width:100%}.section-heading{align-items:flex-start;flex-direction:column;gap:8px}.form-grid{grid-template-columns:1fr}.form-grid .form-help,.form-grid button{grid-column:span 1}.initiative-item{flex-direction:column;gap:8px}.stats-grid{grid-template-columns:1fr 1fr}}
 
 
-/* Плавающий якутский орнамент */
-
-body {
-  position: relative;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: min(75vw, 650px);
-  height: 85vh;
-
-  background-image: url("yakut-pattern.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-
-  opacity: 0.13;
-  pointer-events: none;
-  z-index: 0;
-
-  transform: translate(-50%, -50%);
-  animation: yakutFloat 40s ease-in-out infinite;
-}
-
-/* Содержимое сайта поверх орнамента */
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes yakutFloat {
-  0%, 100% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-
-  50% {
-    transform: translate(-50%, -50%) rotate(180deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::before {
-    animation: none;
-  }
-}
+/* Медленно вращающийся якутский орнамент */
 
 body {
     position: relative;
     isolation: isolate;
-    background: #f7f9f7;
+    background: var(--paper);
 }
 
 body::before {
     content: "";
     position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
+    top: 50%;
+    left: 50%;
 
-    background-image: url("images/yakut-pattern.png");
+    width: min(75vw, 650px);
+    aspect-ratio: 1 / 1;
+
+    background-image: url("yakut-pattern.png");
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 450px auto;
+    background-size: contain;
 
-    animation: rotate-pattern 180s linear infinite;
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: 0;
+
+    transform: translate(-50%, -50%) rotate(0deg);
+    animation: yakut-rotate 180s linear infinite;
 }
 
-@keyframes rotate-pattern {
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes yakut-rotate {
     from {
-        transform: rotate(0deg);
+        transform: translate(-50%, -50%) rotate(0deg);
     }
     to {
-        transform: rotate(360deg);
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
     }
 }
