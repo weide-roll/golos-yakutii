@@ -7,13 +7,32 @@ $districts = db()->query("SELECT id,name FROM districts ORDER BY name")->fetchAl
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="hero">
+
+  <div class="hero-slider" aria-hidden="true">
+    <img src="assets/slide1.jpg" class="active" alt="">
+    <img src="assets/slide2.jpg" alt="">
+    <img src="assets/slide3.jpg" alt="">
+    <img src="assets/slide4.jpg" alt="">
+  </div>
+
+  <div class="hero-overlay"></div>
+
   <div class="hero-copy">
     <span class="eyebrow">ГОРОДСКИЕ РЕШЕНИЯ НАЧИНАЮТСЯ С ВАС</span>
     <h1>Ваш голос.<br><em>Ваш город.</em></h1>
     <p>Предлагайте идеи, участвуйте в опросах и помогайте выбирать, каким станет Якутск.</p>
     <a class="btn btn-primary" href="#vote">Перейти к голосованию</a>
   </div>
-  <div class="hero-stat"><div class="stat-number"><?= (int)db()->query("SELECT COUNT(*) FROM votes")->fetchColumn() ?></div><div>голосов учтено в системе</div><div class="stat-line"></div><small>Данные обновляются после отправки формы</small></div>
+
+  <div class="hero-stat">
+    <div class="stat-number">
+      <?= (int)db()->query("SELECT COUNT(*) FROM votes")->fetchColumn() ?>
+    </div>
+    <div>голосов учтено в системе</div>
+    <div class="stat-line"></div>
+    <small>Данные обновляются после отправки формы</small>
+  </div>
+
 </section>
 
 <section class="section" id="login">
