@@ -324,3 +324,98 @@ textarea:focus {
         );
     }
 }
+
+/* ===== Красивый сине-белый текст ===== */
+
+body {
+    color: #18365d;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+h1, h2, h3, h4 {
+    color: #103f78;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+h2 {
+    font-size: clamp(25px, 3vw, 34px);
+}
+
+h3 {
+    font-size: 22px;
+}
+
+p, li, label {
+    color: #385777;
+    font-size: 16px;
+}
+
+a {
+    color: #1768bd;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #0b4385;
+}
+
+.hero h1,
+.hero p {
+    color: #ffffff;
+}
+
+.hero h1 {
+    font-weight: 850;
+    text-shadow: 0 2px 12px rgba(0, 20, 60, 0.18);
+}
+
+.hero p {
+    color: #e5f1ff;
+}
+
+.panel h2,
+.panel h3 {
+    color: #124b8b;
+}
+
+.btn {
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1768bd, #0d4387);
+    color: #ffffff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0d4387, #092f65);
+}
+
+.tag {
+    color: #1557a6;
+    font-weight: 700;
+}
+
+input, textarea, select {
+    color: #18365d;
+    font-size: 16px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8a9eb5;
+}
+
+.footer {
+    color: #dceaff;
+}
