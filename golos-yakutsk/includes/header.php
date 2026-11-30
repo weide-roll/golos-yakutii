@@ -8,7 +8,8 @@ $user = current_user();
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle ?? APP_NAME) ?></title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=2">
+<script src="assets/app.js?v=2" defer></script>
 </head>
 <body>
 <header class="topbar">
