@@ -1,7 +1,19 @@
+
 <?php
 require_once __DIR__ . '/includes/bootstrap.php';
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: index.php#login'); exit; }
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: index.php#login');
+    exit;
+}
+
 verify_csrf();
+
+if (!rate_limit('login', 5, 60, 300)) {
+    header('Location: index.php#login');
+    exit;
+}
+
 $phone = trim((string)($_POST['phone'] ?? ''));
 $code = trim((string)($_POST['code'] ?? ''));
 $digits = preg_replace('/\D+/', '', $phone);
