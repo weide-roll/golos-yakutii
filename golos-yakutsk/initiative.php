@@ -32,14 +32,9 @@ if (
     exit;
 }
 
-// Общий лимит для IP: не более 20 заявок за 10 минут
-if (!rate_limit('initiative_ip', 20, 600, 900)) {
-    header('Location: index.php#initiatives');
-    exit;
-}
-
-// Лимит для участника: не более 3 заявок за 10 минут
-if (!rate_limit('initiative_user', 3, 600, 900, $user['phone'])) {
+// Не более 15 инициатив от одного участника за 10 минут.
+// При превышении лимита блокировка на 15 минут.
+if (!rate_limit('initiative_user', 15, 600, 900, $user['phone'])) {
     header('Location: index.php#initiatives');
     exit;
 }
